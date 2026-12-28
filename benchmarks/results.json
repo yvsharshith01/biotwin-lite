@@ -1,0 +1,59 @@
+{
+  "dataset": {
+    "train_nominal_streams": 42,
+    "calib_nominal_streams": 12,
+    "test_streams": 56,
+    "channels": [
+      "heart_rate_bpm",
+      "skin_temp_c",
+      "hrv_rmssd_ms",
+      "respiration_rpm",
+      "activity_load",
+      "spo2_pct"
+    ],
+    "calibrated_thresholds": {
+      "biotwin": 3.11,
+      "isolation_forest": 0.521,
+      "univariate_ewma_z": 2.873
+    }
+  },
+  "benchmarks": {
+    "overall": {
+      "biotwin_forecaster_ae": {
+        "roc_auc": 0.9884,
+        "pr_auc": 0.9273,
+        "f1_at_cal_thresh": 0.9179,
+        "false_positive_rate_pct": 3.32
+      },
+      "isolation_forest": {
+        "roc_auc": 0.9707,
+        "pr_auc": 0.913,
+        "f1_at_cal_thresh": 0.7925,
+        "false_positive_rate_pct": 1.76
+      },
+      "univariate_ewma_z": {
+        "roc_auc": 0.9774,
+        "pr_auc": 0.9438,
+        "f1_at_cal_thresh": 0.8556,
+        "false_positive_rate_pct": 1.57
+      }
+    },
+    "by_anomaly_regime": {
+      "point_spike": {
+        "biotwin_roc_auc": 0.9983,
+        "iforest_roc_auc": 0.9953,
+        "univariate_z_roc_auc": 1.0
+      },
+      "drift_degradation": {
+        "biotwin_roc_auc": 0.9924,
+        "iforest_roc_auc": 0.9723,
+        "univariate_z_roc_auc": 0.9783
+      },
+      "coupling_break": {
+        "biotwin_roc_auc": 0.9952,
+        "iforest_roc_auc": 0.9674,
+        "univariate_z_roc_auc": 0.9733
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioTwin-Lite — AI Digital Twin Studio</title>
+  <link rel="stylesheet" href="/assets/css/twin.css?v=2" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <header class="studio-header">
+    <div>
+      <h1>BioTwin<span>-Lite</span> // AI Digital Twin</h1>
+      <p>Multivariate State-Space Forecasting · Residual Autoencoder · Time-Series Decomposition</p>
+    </div>
+    <div class="nav-pills">
+      <button id="genReportBtn" class="btn-copper">Diagnostic Memo</button>
+      <button id="tabTwin" class="active">Twin Studio</button>
+      <button id="tabBench">Detector Benchmarks</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewTwin">
+      <div class="sub-bar">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="streamSelect"></select>
+          <button class="simBtn" data-reg="nominal">+ Nominal</button>
+          <button class="simBtn" data-reg="coupling_break">+ Coupling Break</button>
+          <button class="simBtn" data-reg="drift_degradation">+ Drift</button>
+          <button class="simBtn" data-reg="point_spike">+ Spike</button>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;min-width:270px;">
+          <button id="playBtn" style="padding:5px 11px;">Play</button>
+          <input id="stepSlider" type="range" min="0" max="239" value="120" style="flex:1;" />
+          <span id="stepBadge" style="font-family:var(--mono);font-size:0.75rem;">t = 120</span>
+        </div>
+      </div>
+
+      <!-- ASYMMETRIC BENTO HERO -->
+      <div class="bento-hero">
+        <div class="studio-card">
+          <div class="eyebrow"><span>Twin Health Index</span><span>6 Channels</span></div>
+          <div class="health-gauge-row">
+            <svg width="74" height="74" viewBox="0 0 74 74">
+              <circle cx="37" cy="37" r="30" fill="none" stroke="#e2d8c9" stroke-width="7" />
+              <circle id="gaugeArc" cx="37" cy="37" r="30" fill="none" stroke="#3730a3" stroke-width="7" stroke-linecap="round" stroke-dasharray="160 200" transform="rotate(-90 37 37)" />
+            </svg>
+            <div>
+              <div id="healthNum" class="gauge-num">--</div>
+              <div id="healthSub" style="font-size:0.76rem;color:var(--muted);">Loading...</div>
+            </div>
+          </div>
+          <div id="sparkGrid" class="spark-grid"></div>
+        </div>
+
+        <div class="studio-card">
+          <div class="eyebrow"><span>3D Six-Channel Wavefront Ribbon Manifold (Three.js)</span><span>Click Sparklines Left to Inspect Channel</span></div>
+          <div class="ribbon-stage">
+            <div id="threeCanvasWrap"></div>
+            <div class="hud-float">
+              <span id="hudHealth" class="hud-tag">Twin Health --</span>
+              <span id="hudScore" class="hud-tag">Divergence --</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAW STACK -->
+      <div class="daw-stack">
+        <div class="studio-card">
+          <div class="eyebrow"><span>Observed vs. Digital Twin Expected (Copper=Observed · Indigo=Twin Expected)</span><span>Shaded = Ground-Truth Anomaly</span></div>
+          <canvas id="twinCanvas" class="daw" width="1280" height="175"></canvas>
+        </div>
+        <div class="studio-card">
+          <div class="eyebrow"><span>Composite Multivariate Anomaly Score (Top) &amp; Detrended Residual (Bottom)</span><span>Dashed = Cutoff</span></div>
+          <canvas id="scoreCanvas" class="daw" width="1280" height="125" style="margin-bottom:8px;"></canvas>
+          <canvas id="decompCanvas" class="daw" width="1280" height="95"></canvas>
+        </div>
+      </div>
+
+      <!-- EDITORIAL DIAGNOSTIC MEMO -->
+      <div id="spotReportCard" class="studio-card">
+        <div class="eyebrow">
+          <span id="reportTitle">On-Spot Digital Twin Diagnostic Memo</span>
+          <div style="display:flex;gap:8px;">
+            <button id="copyReportBtn">Copy .MD</button>
+            <button id="downloadReportBtn" class="btn-copper">Download .MD</button>
+          </div>
+        </div>
+        <div class="memo-grid">
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Channel</th><th>Observed</th><th>Expected</th><th>Residual</th><th>Status</th></tr></thead>
+              <tbody id="memoTableBody"></tbody>
+            </table>
+          </div>
+          <div id="memoSummary" style="background:var(--ivory);padding:12px 14px;border-radius:8px;border:1px solid var(--rule);">Loading summary...</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewBench" class="hidden">
+      <div class="studio-card" style="margin-bottom:14px;"><div class="eyebrow"><span>Detector Benchmarks (56 Held-Out Test Streams)</span></div><div id="overallBenchWrap"></div></div>
+      <div class="studio-card"><div class="eyebrow"><span>ROC-AUC by Anomaly Regime</span></div><div id="regimeBenchWrap"></div></div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/app.js?v=2"></script>
+</body>
+</html>
